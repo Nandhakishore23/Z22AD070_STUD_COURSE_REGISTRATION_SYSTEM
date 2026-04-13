@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Course Reg 22AD070'
+define service ZUI_22AD070_REG {
+  expose ZC_22AD070_REGH as CourseRegistration;
+  expose ZC_22AD070_REGI as CourseItem;
+}

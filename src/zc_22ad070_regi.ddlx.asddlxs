@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'Selected Course',
+                typeNamePlural: 'Selected Courses',
+                title: { type: #STANDARD, label: 'Course Name', value: 'CourseName' },
+                description: { type: #STANDARD, value: 'CourseCode' } }
+}
+annotate view ZC_22AD070_REGI with 
+{
+  @UI.facet: [
+    { id:              'CourseDetails', 
+      purpose:         #STANDARD, 
+      type:            #FIELDGROUP_REFERENCE, 
+      targetQualifier: 'CourseInfo',
+      label:           'Course Information', 
+      position:        10 }
+  ]
+
+  @UI.hidden: true
+  ItemId;
+
+  @UI.hidden: true
+  RegId;
+
+  @EndUserText.label: 'Course Code'
+  @UI: { lineItem:       [ { position: 10 } ],
+         fieldGroup:     [ { qualifier: 'CourseInfo', position: 10 } ] }
+  CourseCode;
+
+  @EndUserText.label: 'Course Name'
+  @UI: { lineItem:       [ { position: 20 } ],
+         fieldGroup:     [ { qualifier: 'CourseInfo', position: 20 } ] }
+  CourseName;
+
+  @EndUserText.label: 'Credit Hours'
+  @UI: { lineItem:       [ { position: 30 } ],
+         fieldGroup:     [ { qualifier: 'CourseInfo', position: 30 } ] }
+  Credits;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

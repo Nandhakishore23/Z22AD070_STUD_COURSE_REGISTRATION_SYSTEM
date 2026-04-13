@@ -1,0 +1,19 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_22AD070_REGH alias Header
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Items { create; }
+}
+
+define behavior for ZC_22AD070_REGI alias Item
+{
+  use update;
+  use delete;
+
+  use association _Header;
+}

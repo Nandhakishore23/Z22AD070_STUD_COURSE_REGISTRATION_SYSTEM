@@ -1,0 +1,73 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'Course Registration',
+                typeNamePlural: 'Course Registrations',
+                title: { type: #STANDARD, label: 'Student Name', value: 'StudentName' },
+                description: { type: #STANDARD, value: 'StudentId' } }
+}
+annotate view ZC_22AD070_REGH with 
+{
+  @UI.facet: [
+    /* 1. Header Facet: Puts the Status as a visual KPI at the top of the page */
+    { id:              'StatusHeader',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'StatusData',
+      position:        10 },
+      
+    /* 2. Body Facet: Groups the input fields neatly on the page */
+    { id:              'Registration', 
+      purpose:         #STANDARD, 
+      type:            #FIELDGROUP_REFERENCE, 
+      targetQualifier: 'StudentDetails',
+      label:           'Student Information', 
+      position:        10 },
+      
+    /* 3. Items List: Shows the table of selected courses */
+    { id:              'Items', 
+      purpose:         #STANDARD, 
+      type:            #LINEITEM_REFERENCE, 
+      label:           'Selected Courses', 
+      position:        20, 
+      targetElement:   '_Items' }
+  ]
+
+  @UI.hidden: true
+  RegId;
+
+  @EndUserText.label: 'Student ID'
+  @UI: { lineItem:       [ { position: 10 } ],
+         selectionField: [ { position: 10 } ],
+         fieldGroup:     [ { qualifier: 'StudentDetails', position: 10 } ] }
+  StudentId;
+
+  @EndUserText.label: 'Student Name'
+  @UI: { lineItem:       [ { position: 20 } ],
+         selectionField: [ { position: 20 } ],
+         fieldGroup:     [ { qualifier: 'StudentDetails', position: 20 } ] }
+  StudentName;
+
+  @EndUserText.label: 'Current Semester'
+  @UI: { lineItem:       [ { position: 30 } ],
+         selectionField: [ { position: 30 } ],
+         fieldGroup:     [ { qualifier: 'StudentDetails', position: 30 } ] }
+  Semester;
+
+  @EndUserText.label: 'Registration Status'
+  @UI: { lineItem:       [ { position: 40 } ],
+         dataPoint:      { qualifier: 'StatusData', title: 'Status' },
+         fieldGroup:     [ { qualifier: 'StudentDetails', position: 40 } ] }
+  Status;
+  
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

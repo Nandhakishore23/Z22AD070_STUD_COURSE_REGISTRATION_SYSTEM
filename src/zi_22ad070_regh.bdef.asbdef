@@ -1,0 +1,51 @@
+unmanaged implementation in class zbp_22ad070_regh unique;
+strict ( 2 );
+
+define behavior for ZI_22AD070_REGH alias Header
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  association _Items { create; }
+
+  field ( readonly ) RegId;
+  field ( mandatory ) StudentId, Semester;
+
+  // Mapping is crucial in unmanaged so the framework knows how to bind CDS fields to your DB table
+  mapping for z22ad070_regh
+  {
+    RegId = reg_id;
+    StudentId = student_id;
+    StudentName = student_name;
+    Semester = semester;
+    Status = status;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_22AD070_REGI alias Item
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+
+  field ( readonly ) ItemId, RegId;
+  association _Header;
+
+  mapping for z22ad070_regi
+  {
+    ItemId = item_id;
+    RegId = reg_id;
+    CourseCode = course_code;
+    CourseName = course_name;
+    Credits = credits;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
